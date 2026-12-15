@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\ApiBaseController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\TransactionRequest;
+use App\Jobs\MakeFailedTransactionIfExpired;
 use App\Services\MidtransService;
 use App\Services\QrislyService;
 use App\Services\TransactionService;
@@ -42,6 +43,7 @@ class TransactionController extends ApiBaseController
                 $transaction->qris_history_id = $qrResult['history_id'];
                 $transaction->total_price = $qrResult['total_pay'] ?? $transaction->total_price;
                 $transaction->save();
+                MakeFailedTransactionIfExpired::dispatch($transaction->id)->delay(now()->addMinutes(30));
             }
 
             $dataSend = [

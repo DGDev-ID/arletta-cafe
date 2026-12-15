@@ -144,8 +144,9 @@ class QrislyService
             return false;
         }
     }
-    
-    public function handleTransactionWebhook($payload) {
+
+    public function handleTransactionWebhook($payload)
+    {
         $qrisHistoryId = $payload['data']['qris_history_id'] ?? null;
         $totalAmount = $payload['data']['amount'] ?? null;
 
@@ -175,7 +176,7 @@ class QrislyService
         if ($event === 'payment.success' || $dataStatus === 'paid') {
             $targetStatus = 'success';
         } elseif ($event === 'payment.expired' || $dataStatus === 'expired') {
-            $targetStatus = 'failed';
+            $targetStatus = 'pending';
         } elseif (in_array($dataStatus, ['pending', 'unpaid', 'processing'])) {
             $targetStatus = 'pending';
         } else {
