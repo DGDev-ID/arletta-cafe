@@ -385,7 +385,7 @@ class HistoryTransactionController extends Controller
                 'price'         => $newPrice,
                 'fee'           => $newFee,
                 'total_price'   => $newTotal,
-                'profit_margin' => $newTotal - $netMaterialCost,
+                'profit_margin' => $newPrice - $netMaterialCost,
             ]);
         });
 

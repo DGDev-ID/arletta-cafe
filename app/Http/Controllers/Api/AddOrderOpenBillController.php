@@ -244,7 +244,7 @@ class AddOrderOpenBillController extends ApiBaseController
                     $totalMaterialCost += (float) $o->amount * (float) $o->material->avg_buy_price;
                 }
 
-                $transaction->profit_margin = (float) $transaction->total_price - $totalMaterialCost;
+                $transaction->profit_margin = (float) $transaction->price - $totalMaterialCost;
                 $transaction->save();
 
                 return $transaction->fresh(['details.menu']);

@@ -318,7 +318,7 @@ public static function pendingAction(Transaction $transaction)
             }
         }
 
-        $transaction->profit_margin = (float) $transaction->total_price - $totalMaterialCost;
+        $transaction->profit_margin = (float) $transaction->price - $totalMaterialCost;
         $transaction->save();
 
         // Catat outbound; MaterialInboundOutbound boot handler akan mengupdate stok
